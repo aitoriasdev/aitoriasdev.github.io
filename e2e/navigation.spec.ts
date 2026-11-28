@@ -207,7 +207,7 @@ for (const width of [1280, 1024, 390]) {
       'article.project-card a:is([data-track-event^="project_github_click"], [data-track-event^="project_demo_click"])',
     );
 
-    expect(await buttons.count()).toBe(5); // GitHub + live on two cards, live only on one
+    expect(await buttons.count()).toBe(7); // GitHub + live on three cards, live only on one
     const lineCounts = await buttons.evaluateAll((links) =>
       links.map((link) => {
         const label = [...link.querySelectorAll("span")].find(

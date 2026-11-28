@@ -37,6 +37,12 @@ describe("filterTechs", () => {
     expect(filterTechs(["TanStack Query", "React"])).toEqual(["React"]);
   });
 
+  it("folds UI libraries into React and a server framework into its runtime", () => {
+    expect(
+      filterTechs(["React", "shadcn/ui", "Motion", "Node.js", "Hono", "Zod"]),
+    ).toEqual(["React", "Node.js"]);
+  });
+
   it("drops generic languages and tooling, keeping the original order", () => {
     expect(
       filterTechs([
