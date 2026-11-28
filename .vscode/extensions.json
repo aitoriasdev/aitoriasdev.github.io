@@ -1,15 +1,15 @@
 {
   "recommendations": [
     "astro-build.astro-vscode",
-    "oxc.oxc-vscode",
     "bradlc.vscode-tailwindcss",
-    "ms-playwright.playwright",
-    "vitest.explorer",
     "editorconfig.editorconfig",
-    "github.vscode-github-actions"
+    "github.vscode-github-actions",
+    "ms-playwright.playwright",
+    "oxc.oxc-vscode",
+    "vitest.explorer"
   ],
   "unwantedRecommendations": [
-    "esbenp.prettier-vscode",
-    "dbaeumer.vscode-eslint"
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode"
   ]
 }
