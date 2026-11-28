@@ -7,18 +7,21 @@
  */
 
 /**
- * Add-ons that only exist within a platform fold into that platform: nobody
- * filters by Liquid without meaning Shopify.
+ * Add-ons and libraries fold into the platform or runtime they build on:
+ * nobody filters by Liquid without meaning Shopify.
  */
 export const FILTER_PARENT: Readonly<Record<string, string>> = {
   Liquid: "Shopify",
   WooCommerce: "WordPress",
   "TanStack Query": "React",
+  "shadcn/ui": "React",
+  Motion: "React",
+  Hono: "Node.js",
 };
 
 /**
- * Not useful as filters: languages every web project uses, and build or test
- * tooling rather than what a project is built with.
+ * Not useful as filters: languages every web project uses, build or test
+ * tooling, and utility libraries rather than what a project is built with.
  */
 export const NOT_A_FILTER: ReadonlySet<string> = new Set([
   "JavaScript",
@@ -27,6 +30,7 @@ export const NOT_A_FILTER: ReadonlySet<string> = new Set([
   "Vite",
   "Vitest",
   "Playwright",
+  "Zod",
 ]);
 
 /** The headline technologies of a stack, in their original order and without duplicates. */

@@ -8,6 +8,7 @@ export const PAGES = [
   "/projects/",
   "/projects/cdm-optimiser/",
   "/projects/awaken-brnd/",
+  "/projects/shintai/",
   "/es/",
   "/es/proyectos/",
   "/es/proyectos/cdm-optimiser/",

@@ -100,6 +100,10 @@ test.describe("with cookies decided", () => {
       "Awaken Brnd Store",
     );
 
+    await filter("SQLite").click();
+    await expect(cards.filter({ visible: true })).toHaveCount(1);
+    await expect(cards.filter({ visible: true })).toContainText("Shintai");
+
     await filter("All").click();
     await expect(cards.filter({ visible: true })).toHaveCount(
       await cards.count(),
