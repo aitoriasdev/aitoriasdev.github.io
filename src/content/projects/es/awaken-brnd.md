@@ -9,7 +9,6 @@ techStack: ["Shopify", "Liquid", "JavaScript", "CSS", "WordPress", "WooCommerce"
 thumbnail: "../../../assets/images/projects/awaken-brnd.webp"
 liveUrl: "https://awakenbrnd.store"
 liveLabel: "site"
-featured: true
 lang: "es"
 highlights:
   - "Responsable de todo para un cliente real: dominio y DNS, alojamiento, la primera tienda online, la migración de plataforma, el tema y el mantenimiento continuo."

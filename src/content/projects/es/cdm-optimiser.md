@@ -9,7 +9,6 @@ techStack: ["React", "TypeScript", "Tailwind", "Supabase", "TanStack Query", "El
 thumbnail: "../../../assets/images/projects/cdm-optimiser.webp"
 gitHubUrl: "https://github.com/CDM-Optimiser/cdm-optimiser"
 liveUrl: "https://cdm-optimiser.netlify.app"
-featured: true
 lang: "es"
 highlights:
   - "Una sola base de código React con dos destinos: una aplicación web en Netlify y una aplicación Electron para las clínicas, reforzada y con actualizaciones automáticas."

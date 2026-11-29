@@ -17,6 +17,14 @@ for (const path of PAGES) {
       "content",
       /^https:\/\/.+\.png$/,
     );
+    await expect(
+      page.locator('meta[property="og:image:type"]'),
+    ).toHaveAttribute("content", "image/png");
+    for (const alt of [
+      'meta[property="og:image:alt"]',
+      'meta[name="twitter:image:alt"]',
+    ])
+      await expect(page.locator(alt)).toHaveAttribute("content", /\w/);
     expect(
       await page
         .locator('link[rel="alternate"][hreflang]')
@@ -31,6 +39,33 @@ for (const path of PAGES) {
     expect(() => JSON.parse(jsonLd[0])).not.toThrow();
   });
 }
+
+test("the icons and web manifest are linked and served", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/");
+  const hrefs = await page
+    .locator(
+      'link[rel~="icon"], link[rel="apple-touch-icon"], link[rel="manifest"]',
+    )
+    .evaluateAll((links) => links.map((l) => l.getAttribute("href")!));
+
+  expect(hrefs).toEqual([
+    "/favicon.ico",
+    "/favicon.svg",
+    "/apple-touch-icon.png",
+    "/manifest.webmanifest",
+  ]);
+
+  const manifest = await (await request.get("/manifest.webmanifest")).json();
+  const icons = (manifest.icons as { src: string }[]).map((icon) => icon.src);
+  for (const href of [...hrefs, ...icons])
+    expect((await request.get(href)).status(), href).toBe(200);
+  expect(manifest.icons).toContainEqual(
+    expect.objectContaining({ purpose: "maskable" }),
+  );
+});
 
 /** The page's schema.org nodes, flattened from arrays and @graph. */
 async function structuredData(page: import("@playwright/test").Page) {

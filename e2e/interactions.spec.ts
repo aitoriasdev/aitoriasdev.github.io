@@ -409,6 +409,137 @@ test.describe("with cookies decided", () => {
       await expect(counter).toHaveText("Image 1 of 4");
     });
   });
+
+  test.describe("home projects carousel", () => {
+    const carousel = (page: import("@playwright/test").Page) =>
+      page.getByRole("region", { name: "My Projects" });
+    const slides = (page: import("@playwright/test").Page) =>
+      carousel(page).getByRole("group");
+    /** Whether the slide is entirely inside the carousel's visible area. */
+    const shown = (slide: import("@playwright/test").Locator) =>
+      expect.poll(() =>
+        slide.evaluate((el) => {
+          const track = el.parentElement!.getBoundingClientRect();
+          const rect = el.getBoundingClientRect();
+          return rect.left >= track.left - 1 && rect.right <= track.right + 1;
+        }),
+      );
+
+    test("lists every project as a labelled slide", async ({ page }) => {
+      await page.goto("/projects/");
+      const total = await page.locator("article.project-card").count();
+      await page.goto("/");
+
+      await expect(carousel(page)).toHaveAttribute(
+        "aria-roledescription",
+        "carousel",
+      );
+      await expect(slides(page)).toHaveCount(total);
+      for (const [i, slide] of (await slides(page).all()).entries()) {
+        await expect(slide).toHaveAttribute("aria-roledescription", "slide");
+        await expect(slide).toHaveAccessibleName(`${i + 1} of ${total}`);
+      }
+    });
+
+    test("the buttons move one project at a time, wrap around and announce what is in view", async ({
+      page,
+    }) => {
+      await page.goto("/");
+      const next = page.getByRole("button", { name: "Next projects" });
+      const previous = page.getByRole("button", { name: "Previous projects" });
+      const status = carousel(page).getByRole("status");
+      const total = await slides(page).count();
+
+      await expect(next).toHaveAttribute("aria-controls", "projects-track");
+      await shown(slides(page).first()).toBe(true);
+
+      await next.click();
+      await expect(status).toHaveText(`Showing projects 2 to 4 of ${total}`);
+      await shown(slides(page).first()).toBe(false);
+      await shown(slides(page).last()).toBe(true);
+
+      // Past the end it goes back to the start, and the other way round
+      await next.click();
+      await expect(status).toHaveText(`Showing projects 1 to 3 of ${total}`);
+      await shown(slides(page).first()).toBe(true);
+
+      await previous.click();
+      await expect(status).toHaveText(`Showing projects 2 to 4 of ${total}`);
+      await shown(slides(page).last()).toBe(true);
+    });
+
+    test("on a phone one project is in view and the next one peeks in", async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto("/es/");
+      const status = page
+        .getByRole("region", { name: "Mis Proyectos" })
+        .getByRole("status");
+
+      await page.getByRole("button", { name: "Proyectos siguientes" }).click();
+
+      await expect(status).toHaveText(/^Mostrando el proyecto 2 de \d+$/);
+    });
+
+    test("keyboard focus on a card outside the view scrolls it in", async ({
+      page,
+    }) => {
+      await page.goto("/");
+      const lastLink = slides(page)
+        .last()
+        .getByRole("link", { name: /^View details for/ })
+        .last();
+
+      await shown(slides(page).last()).toBe(false);
+      await lastLink.focus();
+      await shown(slides(page).last()).toBe(true);
+    });
+
+    test("the buttons are hidden when every project fits", async ({ page }) => {
+      await page.goto("/");
+      await page
+        .locator("#projects-track")
+        .evaluate((track) => track.style.setProperty("flex-wrap", "wrap"));
+
+      await expect(
+        page.getByRole("button", { name: "Next projects" }),
+      ).toBeHidden();
+    });
+
+    for (const [how, setup] of [
+      [
+        "the OS asks for reduced motion",
+        async (page: import("@playwright/test").Page) =>
+          page.emulateMedia({ reducedMotion: "reduce" }),
+      ],
+      [
+        "the site's Reduce motion toggle is on",
+        async (page: import("@playwright/test").Page) =>
+          page.addInitScript(() =>
+            localStorage.setItem("a11y-reduce-motion", "true"),
+          ),
+      ],
+    ] as const) {
+      test(`moving is instant when ${how}`, async ({ page }) => {
+        await setup(page);
+        await page.goto("/");
+
+        await page.getByRole("button", { name: "Next projects" }).click();
+
+        // Read straight after the click: a smooth scroll would have barely started
+        const { left, step } = await page
+          .locator("#projects-track")
+          .evaluate((track) => ({
+            left: track.scrollLeft,
+            step:
+              (track.firstElementChild as HTMLElement).offsetWidth +
+              parseFloat(getComputedStyle(track).columnGap),
+          }));
+        expect(left).toBeGreaterThanOrEqual(step - 1);
+      });
+    }
+  });
 });
 
 test("the cookie banner records consent and can be reopened", async ({

@@ -9,7 +9,6 @@ techStack: ["Astro", "TypeScript", "Tailwind"]
 thumbnail: "../../../assets/images/projects/aitoriasdev-portfolio.webp"
 gitHubUrl: "https://github.com/aitoriasdev/aitoriasdev.github.io"
 liveUrl: "https://aitorias.is-a.dev/es"
-featured: true
 lang: "es"
 highlights:
   - "Accesibilidad ante todo: un menú de accesibilidad integrado (menos movimiento, alto contraste, texto más grande, fuente para dislexia) que se aplica antes del primer pintado, así que la página nunca parpadea."

@@ -1,0 +1,148 @@
+---
+import Button from '../shared/Button.astro';
+import Icon from '../shared/Icon.astro';
+import Link from '../shared/Link.astro';
+import ProjectCard from './project-card/ProjectCard.astro';
+import { getLangFromUrl, useTranslations, useTranslatedPath } from '../../i18n/utils';
+import { getProjects } from '../../utils/get-projects';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+
+const projects = await getProjects(lang);
+const slideLabel = (n: number) =>
+  t('projects.slideLabel').replace('{n}', String(n)).replace('{total}', String(projects.length));
+---
+
+<!-- Carousel pattern from the ARIA Authoring Practices Guide, without autoplay -->
+<section
+  id="projects"
+  class="mx-auto max-w-5xl px-6 py-10 lg:py-20"
+  aria-labelledby="projects-heading"
+  aria-roledescription={t('projects.carousel')}
+  data-carousel
+>
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h2 id="projects-heading" class="text-3xl font-extrabold tracking-tight text-text-main-light dark:text-text-main-dark">
+        {t('projects.title')}
+      </h2>
+      <p class="mt-1 text-base text-text-muted-light dark:text-text-muted-dark">
+        {t('projects.subtitle')}
+      </p>
+    </div>
+    <!-- Shown by the script only when the projects don't all fit; without JavaScript the track still scrolls -->
+    <div class="flex gap-2" data-carousel-controls hidden>
+      <Button variant="secondary" size="icon-lg" aria-controls="projects-track" data-carousel-prev>
+        <Icon name="chevron-left" class="h-6 w-6" />
+        <span class="sr-only">{t('projects.previous')}</span>
+      </Button>
+      <Button variant="secondary" size="icon-lg" aria-controls="projects-track" data-carousel-next>
+        <Icon name="chevron-right" class="h-6 w-6" />
+        <span class="sr-only">{t('projects.next')}</span>
+      </Button>
+    </div>
+  </div>
+
+  <!-- Bleeds into the section padding so card shadows aren't clipped and the next card peeks in on phones -->
+  <div
+    id="projects-track"
+    class="-mx-6 mt-6 flex snap-x snap-mandatory scroll-px-6 gap-6 overflow-x-auto px-6 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    data-carousel-track
+  >
+    {projects.map((project, index) => (
+      <div
+        role="group"
+        aria-roledescription={t('projects.slide')}
+        aria-label={slideLabel(index + 1)}
+        class="flex shrink-0 basis-[85%] snap-start sm:basis-[calc((100%-1.5rem)/2)] lg:basis-[calc((100%-3rem)/3)] *:w-full"
+      >
+        <ProjectCard project={project} isLcp={index === 0} />
+      </div>
+    ))}
+  </div>
+
+  <!-- Announces which projects are in view after a button press -->
+  <p
+    class="sr-only"
+    role="status"
+    data-carousel-status
+    data-message={t('projects.showing')}
+    data-message-one={t('projects.showingOne')}
+  ></p>
+
+  <div class="mt-5">
+    <Link href={translatePath('/projects')} variant="button-secondary" data-track-event="view_all_projects_click">
+      <span>{t('projects.viewAll')}</span>
+    </Link>
+  </div>
+</section>
+
+<script>
+  const reducedMotion = () =>
+    matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    document.documentElement.classList.contains('reduce-motion');
+
+  for (const carousel of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
+    const track = carousel.querySelector<HTMLElement>('[data-carousel-track]');
+    const controls = carousel.querySelector<HTMLElement>('[data-carousel-controls]');
+    const status = carousel.querySelector<HTMLElement>('[data-carousel-status]');
+    if (!track || !controls || !status) continue;
+
+    const slides = [...track.children] as HTMLElement[];
+
+    const announce = () => {
+      const { left, right } = track.getBoundingClientRect();
+      const visible = slides.flatMap((slide, i) => {
+        const rect = slide.getBoundingClientRect();
+        return rect.left >= left - 1 && rect.right <= right + 1 ? [i + 1] : [];
+      });
+      if (!visible.length) return;
+
+      const from = visible[0];
+      const to = visible.at(-1)!;
+      const template = from === to ? status.dataset.messageOne : status.dataset.message;
+      status.textContent = (template ?? '')
+        .replace('{from}', String(from))
+        .replace('{to}', String(to))
+        .replace('{total}', String(slides.length));
+    };
+
+    // Announce once the scroll settles (scrollend, or a timeout where it isn't supported)
+    let pending: AbortController | undefined;
+    const announceWhenSettled = () => {
+      pending?.abort();
+      const controller = (pending = new AbortController());
+      const done = () => {
+        controller.abort();
+        announce();
+      };
+      const timeout = setTimeout(done, 700);
+      controller.signal.addEventListener('abort', () => clearTimeout(timeout));
+      track.addEventListener('scrollend', done, { signal: controller.signal });
+    };
+
+    // One card plus the gap, so each click moves exactly one project
+    const step = () =>
+      (track.firstElementChild as HTMLElement).offsetWidth + parseFloat(getComputedStyle(track).columnGap);
+
+    // Past either end, wrap around to the other one
+    const move = (direction: 1 | -1) => {
+      const behavior: ScrollBehavior = reducedMotion() ? 'instant' : 'smooth';
+      const end = track.scrollWidth - track.clientWidth;
+
+      announceWhenSettled();
+      if (direction === 1 && track.scrollLeft >= end - 1) track.scrollTo({ left: 0, behavior });
+      else if (direction === -1 && track.scrollLeft <= 1) track.scrollTo({ left: end, behavior });
+      else track.scrollBy({ left: direction * step(), behavior });
+    };
+
+    carousel.querySelector('[data-carousel-prev]')?.addEventListener('click', () => move(-1));
+    carousel.querySelector('[data-carousel-next]')?.addEventListener('click', () => move(1));
+
+    new ResizeObserver(() => {
+      controls.hidden = track.scrollWidth <= track.clientWidth + 1;
+    }).observe(track);
+  }
+</script>

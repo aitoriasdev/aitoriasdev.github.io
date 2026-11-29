@@ -9,7 +9,6 @@ techStack: ["React", "TypeScript", "Tailwind", "Supabase", "TanStack Query", "El
 thumbnail: "../../assets/images/projects/cdm-optimiser.webp"
 gitHubUrl: "https://github.com/CDM-Optimiser/cdm-optimiser"
 liveUrl: "https://cdm-optimiser.netlify.app"
-featured: true
 highlights:
   - "One React codebase shipped to two targets: a web app on Netlify and a hardened, self-updating Electron app for clinics."
   - "Security and privacy by design for health data: strict CSP with Trusted Types, Row-Level Security, TOTP two-step sign-in and a build that fails if a secret could be bundled."

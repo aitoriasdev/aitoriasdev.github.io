@@ -9,7 +9,6 @@ techStack: ["Astro", "TypeScript", "Tailwind"]
 thumbnail: "../../assets/images/projects/aitoriasdev-portfolio.webp"
 gitHubUrl: "https://github.com/aitoriasdev/aitoriasdev.github.io"
 liveUrl: "https://aitorias.is-a.dev"
-featured: true
 highlights:
   - "Accessibility first: a built-in accessibility menu (reduced motion, high contrast, larger text, dyslexia-friendly font), applied before the first paint so the page never flashes."
   - "Fully bilingual, with translated routes (/projects ↔ /es/proyectos) and a typed translation dictionary that a test keeps in sync across languages."

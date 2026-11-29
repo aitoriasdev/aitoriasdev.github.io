@@ -9,7 +9,6 @@ techStack: ["React", "TypeScript", "Node.js", "Hono", "SQLite", "Tailwind", "Tan
 thumbnail: "../../../assets/images/projects/shintai.webp"
 gitHubUrl: "https://github.com/aitoriasdev/shintai"
 liveUrl: "https://shintai-theta.vercel.app"
-featured: true
 lang: "es"
 highlights:
   - "Un catálogo de unos 28.000 juegos creado a partir de Wikipedia y Wikidata, con carátulas, descripciones y datos de lanzamiento, sin necesidad de clave de API."

@@ -1,27 +1,22 @@
 ---
 import ProjectCard from './project-card/ProjectCard.astro';
 import ProjectFilters from './ProjectFilters.astro';
-import Link from '../shared/Link.astro';
-import { getLangFromUrl, useTranslations, useTranslatedPath } from '../../i18n/utils';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
 import { getProjects } from '../../utils/get-projects';
 import { filterOptions } from '../../config/tech-filters';
 
 interface Props {
-  /** Show only `featured` projects (home page). */
-  featuredOnly?: boolean;
-  showViewAll?: boolean;
   /** `h1` when the section is the page's main content (the projects page). */
   headingLevel?: 'h1' | 'h2';
 }
 
-const { featuredOnly = false, showViewAll = false, headingLevel = 'h2' } = Astro.props;
+const { headingLevel = 'h2' } = Astro.props;
 const Heading = headingLevel;
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-const translatePath = useTranslatedPath(lang);
 
-const projects = await getProjects(lang, { featuredOnly });
+const projects = await getProjects(lang);
 const projectCount = projects.length;
 
 // Headline technologies of the rendered projects only, most common first (see config/tech-filters.ts)
@@ -63,16 +58,4 @@ const techs = filterOptions(projects.map((project) => project.data.techStack));
     role="status"
     data-message={t('projects.empty')}
   ></p>
-  <div class="mt-5">
-    {/* Conditionally render the "View All" link with localized route */}
-      {showViewAll && (
-        <Link
-          href={translatePath('/projects')}
-          variant="button-secondary"
-          data-track-event="view_all_projects_click"
-        >
-          <span>{t('projects.viewAll')}</span>
-        </Link>
-      )}
-  </div>
 </section>
