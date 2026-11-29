@@ -12,7 +12,6 @@ const project = (overrides: Record<string, unknown> = {}) => ({
     status: "active",
     order: 1,
     techStack: ["React", "TypeScript"],
-    featured: true,
     lang: "es",
     highlights: [],
     team: [],

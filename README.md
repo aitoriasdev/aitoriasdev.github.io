@@ -19,14 +19,16 @@
 - **Build-time GitHub data.** Project pages show the latest release and last update of their repository. The data is fetched once per build, and the page still renders if GitHub can't be reached.
 - **Contact.** A "Let's work together" section with LinkedIn and GitHub links. The "Available for new opportunities" badge and the header both link to it.
 - **Bilingual.** English and Spanish, with translated routes (`/projects` ↔ `/es/proyectos`) and a language picker that keeps you on the same page.
-- **Project filters.** Generated from the headline technologies the projects actually use (rules in `src/config/tech-filters.ts`: add-ons such as Liquid or WooCommerce fold into Shopify or WordPress, and generic languages and tooling aren't offered). Filtering is animated with the View Transitions API: cards slide to their new place, fade out or grow in. The sticky header and the fixed overlays (cookie banner, accessibility button) have their own transition layers, lifted above the cards in `global.css`. The empty state is announced to screen readers.
+- **Projects carousel.** The home page shows every project in a horizontal carousel: three cards on desktop, two on tablets and one on phones, with the next card peeking in. The previous and next buttons move one project at a time and wrap around at either end, and they hide when every project fits. It follows the ARIA carousel pattern (labelled slides, no autoplay), announces which projects are in view after each move, and jumps instead of scrolling smoothly when reduced motion is requested. Without JavaScript it is still a scrollable row.
+- **Project filters.** On the projects page. Generated from the headline technologies the projects actually use (rules in `src/config/tech-filters.ts`: add-ons such as Liquid or WooCommerce fold into Shopify or WordPress, and generic languages and tooling aren't offered). Filtering is animated with the View Transitions API: cards slide to their new place, fade out or grow in. The sticky header and the fixed overlays (cookie banner, accessibility button) have their own transition layers, lifted above the cards in `global.css`. The empty state is announced to screen readers.
 - **Compact project cards.** Title, a three-line teaser and the same headline technologies as the filters. The full stack and description are on each case-study page.
 - **SEO and social sharing:**
   - canonical URLs
   - `hreflang` alternates, including `x-default`
-  - Open Graph and Twitter cards with per-page images
+  - Open Graph and Twitter cards with per-page images, their type, size and alt text
   - JSON-LD structured data on every page: `WebSite` and `Person` on the home page, a `CollectionPage` listing the case studies on the projects page, `SoftwareSourceCode` on project pages, and a `BreadcrumbList` matching the visible breadcrumbs
   - a sitemap and `robots.txt`
+- **Icons and web manifest.** An SVG favicon (an "a." monogram in the site's matcha), an ICO fallback, an Apple touch icon and a `manifest.webmanifest` with 192px, 512px and maskable icons for Android home screens. `theme-color` follows the light or dark system theme. The PNG and ICO files are generated from `public/favicon.svg` by `yarn icons`.
 - **Bilingual 404 page.** A single `404.html` (GitHub Pages serves one for every unknown URL). It shows the Spanish copy first for `/es/` URLs.
 - **Privacy-aware analytics.** Google Analytics 4 runs in a web worker through Partytown and uses Consent Mode behind a cookie banner. Custom click events come from `data-track-event` attributes, and are sent only after the visitor accepts.
 
@@ -80,6 +82,7 @@ yarn test         # unit + component tests (yarn test:watch for watch mode)
 yarn test:e2e     # Playwright end-to-end + accessibility tests (run yarn build first)
 yarn lint         # oxlint
 yarn fmt          # oxfmt (yarn fmt:check verifies formatting)
+yarn icons        # regenerate the PNG/ICO icons from public/favicon.svg
 ```
 
 ### Environment variables
@@ -113,7 +116,6 @@ thumbnail: "../../assets/images/projects/my-project.webp" # also used as the soc
 gitHubUrl: "https://github.com/user/repo" # optional, e.g. omit it for client work
 liveUrl: "https://example.com"
 liveLabel: "demo" # button text: "demo" (Live demo) or "site" (Visit site) for a real client website
-featured: true # shown on the home page
 highlights:
   - "A key achievement."
 screenshots:
@@ -156,13 +158,14 @@ The end-to-end tests run against the production build and cover:
   - a visible focus outline of at least 3:1 on every tab stop
   - reflow at 320px
   - the cookie banner never covering the accessibility button
-- **Pages:** status codes, one `<h1>`, canonical, Open Graph, hreflang and JSON-LD; structured breadcrumbs that match the visible ones; a projects list whose structured data links to every case study; the bilingual 404 page
+- **Pages:** status codes, one `<h1>`, canonical, Open Graph (image type and alt text included), hreflang and JSON-LD; linked icons and a web manifest whose files all exist; structured breadcrumbs that match the visible ones; a projects list whose structured data links to every case study; the bilingual 404 page
 - **Interactions:**
   - the language switch keeps you on the same page
   - project cards, project filters and contact links work, and the card buttons never break their labels across lines (desktop, tablet and phone)
   - filters list only headline technologies, cards stay compact, and filtering animates with a view transition except when reduced motion is requested, passing underneath the header, cookie banner and accessibility button
   - theme and accessibility preferences persist and apply before the first paint
   - the mobile menu traps focus and closes with Escape
+  - the home carousel lists every project as a labelled slide, moves one project per button press, wraps around, announces what is in view, scrolls a focused card into view, hides its buttons when everything fits and moves instantly under reduced motion
   - the image viewer opens in place, browses with buttons, keys and swipes, closes three ways and returns focus, while Ctrl/Cmd-click still opens a new tab
   - the cookie banner records consent and can be reopened
 
@@ -196,7 +199,7 @@ A custom Japanese pastel palette, declared with `@theme` in `src/styles/global.c
 │   ├── workflows/               # ci.yml, astro.yml (deploy), codeql.yml, dependency-review.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
-├── public/                      # CNAME, favicons
+├── public/                      # CNAME, favicon.svg and generated icons, manifest.webmanifest
 ├── src/
 │   ├── assets/
 │   │   ├── fonts/               # OpenDyslexic (.otf)
@@ -222,6 +225,7 @@ A custom Japanese pastel palette, declared with `@theme` in `src/styles/global.c
 │   ├── content.config.ts        # Content collection schemas (Zod)
 │   └── env.d.ts                 # Window typings (gtag, dataLayer)
 ├── e2e/                         # Playwright end-to-end + accessibility tests
+├── scripts/generate-icons.mjs   # `yarn icons`: PNG/ICO icons from favicon.svg
 ├── .yarnrc.yml                  # Yarn settings
 ├── .oxfmtrc.json / .oxlintrc.json
 ├── astro.config.mjs             # Fonts, env schema, i18n, Partytown, sitemap, Tailwind

@@ -3,7 +3,7 @@ import { getImage } from 'astro:assets';
 import ContactSection from '../contact/ContactSection.astro';
 import Hero from '../hero/Hero.astro';
 import Layout from '../../layouts/Layout.astro';
-import ProjectsSection from '../projects/ProjectsSection.astro';
+import ProjectsCarousel from '../projects/ProjectsCarousel.astro';
 import profileImage from '../../assets/images/aitorias.webp';
 import { getLangFromUrl, useTranslations } from '../../i18n/utils';
 import { homeSchema } from '../../utils/structured-data';
@@ -18,6 +18,6 @@ const jsonLd = homeSchema(site, lang, t('seo.jobTitle'), new URL(profile.src, si
 
 <Layout title={`Aitorias - ${t('title')}`} description={t('description')} jsonLd={jsonLd}>
   <Hero />
-  <ProjectsSection featuredOnly showViewAll />
+  <ProjectsCarousel />
   <ContactSection />
 </Layout>

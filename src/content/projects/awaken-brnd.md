@@ -9,7 +9,6 @@ techStack: ["Shopify", "Liquid", "JavaScript", "CSS", "WordPress", "WooCommerce"
 thumbnail: "../../assets/images/projects/awaken-brnd.webp"
 liveUrl: "https://awakenbrnd.store/en"
 liveLabel: "site"
-featured: true
 highlights:
   - "End-to-end ownership for a real client: domain and DNS, hosting, the first online shop, the platform migration, the theme and ongoing maintenance."
   - "Re-platformed a live store from WordPress and WooCommerce to Shopify, keeping the brand's content and redirecting the old page URLs."

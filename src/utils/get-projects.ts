@@ -2,18 +2,11 @@ import { getCollection } from "astro:content";
 import type { Lang } from "../i18n/ui";
 import { compareProjects, getProjectSlug } from "./projects";
 
-interface GetProjectsOptions {
-  featuredOnly?: boolean;
-}
-
 /** Projects for one locale, sorted for display. */
-export async function getProjects(
-  lang: Lang,
-  { featuredOnly = false }: GetProjectsOptions = {},
-) {
+export async function getProjects(lang: Lang) {
   const projects = await getCollection(
     "projects",
-    ({ data }) => data.lang === lang && (!featuredOnly || data.featured),
+    ({ data }) => data.lang === lang,
   );
 
   return projects.sort(compareProjects);

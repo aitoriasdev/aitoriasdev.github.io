@@ -3,7 +3,7 @@ import type { HTMLAttributes } from 'astro/types';
 
 interface Props extends HTMLAttributes<'button'> {
   variant?: 'primary' | 'secondary' | 'ghost' | 'outline';
-  size?: 'sm' | 'md' | 'lg' | 'icon';
+  size?: 'sm' | 'md' | 'lg' | 'icon' | 'icon-lg';
   type?: 'button' | 'submit' | 'reset';
   class?: string;
   trackName?: string;
@@ -37,6 +37,8 @@ const sizes = {
   md: 'px-4 py-2',
   lg: 'px-5 py-3',
   icon: 'h-9 w-9 p-0',
+  /** 44 px, the WCAG 2.5.5 (AAA) target size. */
+  'icon-lg': 'h-11 w-11 p-0',
 };
 ---
 

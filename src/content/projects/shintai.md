@@ -9,7 +9,6 @@ techStack: ["React", "TypeScript", "Node.js", "Hono", "SQLite", "Tailwind", "Tan
 thumbnail: "../../assets/images/projects/shintai.webp"
 gitHubUrl: "https://github.com/aitoriasdev/shintai"
 liveUrl: "https://shintai-theta.vercel.app"
-featured: true
 highlights:
   - "A catalogue of around 28,000 games built from Wikipedia and Wikidata, with box art, descriptions and release facts, and no API key needed."
   - "Local-first and private: installed, it runs only on your machine with a SQLite file. The public demo on Vercel keeps each visitor's library in their own browser."

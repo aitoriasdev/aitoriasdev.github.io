@@ -36,7 +36,7 @@ const {
   description = t('description'),
   author = 'Aitor',
   image = defaultOgImage,
-  imageAlt = title,
+  imageAlt = t('seo.ogImageAlt'),
   type = 'website',
   jsonLd,
   alternates = true,
@@ -83,6 +83,7 @@ const jsonLdHtml = jsonLd && JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 			<meta property="og:locale:alternate" content={ogLocales[l]} />
 		))}
 		<meta property="og:image" content={ogImageURL} />
+		<meta property="og:image:type" content="image/png" />
 		<meta property="og:image:width" content={String(ogImage.attributes.width ?? ogImage.options.width)} />
 		<meta property="og:image:height" content={String(ogImage.attributes.height ?? ogImage.options.height ?? '')} />
 		<meta property="og:image:alt" content={imageAlt} />
@@ -90,9 +91,15 @@ const jsonLdHtml = jsonLd && JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImageURL} />
+		<meta name="twitter:image:alt" content={imageAlt} />
 
+		<!-- Icons generated from favicon.svg by `yarn icons` -->
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="manifest" href="/manifest.webmanifest" />
+		<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)" />
 		<meta name="generator" content={Astro.generator} />
 		<link rel="sitemap" href="/sitemap-index.xml" />
 
