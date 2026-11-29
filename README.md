@@ -51,7 +51,7 @@
 
 ## Accessibility
 
-The site targets WCAG 2.x AA and combines system-level settings with manual controls:
+The site targets WCAG 2.2 AA and combines system-level settings with manual controls. See [docs/accessibility.md](docs/accessibility.md) for how it is tested, the measured contrast ratios and the conventions for new UI.
 
 - **Accessibility menu.** Reduce motion, high contrast, larger text (the root font size becomes `112.5%`, so everything sized in `rem` scales) and the OpenDyslexic font, served locally through Astro's Fonts API.
 - **No flash on load.** Theme and accessibility preferences are stored in `localStorage` and applied by an inline script in `<head>` before the first paint.
