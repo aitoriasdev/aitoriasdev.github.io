@@ -21,20 +21,20 @@
   },
   "dependencies": {
     "@astrojs/partytown": "^2.1.9",
-    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/sitemap": "^3.7.7",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.13",
-    "sharp": "^0.35.5",
+    "astro": "^7.4.14",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.65.1",
-    "lint-staged": "^17.6.1",
-    "oxfmt": "^0.80.0",
-    "oxlint": "^1.95.0",
+    "@playwright/test": "^1.65.2",
+    "lint-staged": "^17.6.3",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
     "simple-git-hooks": "^2.14.0",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
