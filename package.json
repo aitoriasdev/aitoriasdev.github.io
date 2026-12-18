@@ -33,7 +33,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
     "lint-staged": "^17.6.3",
-    "oxfmt": "^0.81.0",
+    "oxfmt": "^0.82.0",
     "oxlint": "^1.96.0",
     "simple-git-hooks": "^2.14.0",
     "typescript": "^6.0.3",
